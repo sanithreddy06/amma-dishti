@@ -1,0 +1,142 @@
+.theatre {
+  text-align: center;
+  width: min(100%, 780px, calc((100svh - 385px) * 1.34));
+  min-width: min(520px, 100%);
+  margin: auto;
+  color: var(--teal);
+  padding: 12px 0;
+}
+.track {
+  display: flex;
+  gap: 4px;
+  margin: 5px 0 16px;
+}
+.track i {
+  background: #eedeba;
+  height: 6px;
+  flex: 1;
+  border-radius: 4px;
+}
+.track .filled {
+  background: #dc541a;
+}
+.scene,
+.cert {
+  box-shadow:
+    0 10px 42px #793b1426,
+    0 0 0 3px #edb651;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fffae9;
+}
+.scene canvas {
+  width: 100%;
+  display: block;
+}
+.captions {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.controls {
+  gap: 30px;
+  margin-top: 22px;
+}
+.controls .primary,
+.final .primary {
+  font-size: 17px;
+  min-height: 48px;
+  padding: 4px 24px;
+}
+.restart {
+  font-size: 14px;
+  color: #755235;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.final {
+  display: flex;
+  width: min(100%, 1040px);
+  margin: auto;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 7%;
+  color: var(--teal);
+  padding: 30px 0;
+}
+.cert {
+  width: min(45%, 52vh);
+  border-radius: 10px;
+}
+.final h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  color: var(--orange);
+}
+.final p {
+  font-weight: 650;
+  font-size: 20px;
+}
+.final small {
+  display: block;
+  margin: 8px auto;
+  max-width: 335px;
+}
+.final .row {
+  margin: 22px 0;
+}
+progress {
+  accent-color: var(--orange);
+}
+@media (max-width: 720px) {
+  .theatre {
+    width: 100%;
+  }
+  .scene canvas {
+    margin-bottom: -15%;
+  }
+  .captions {
+    clip-path: none;
+    position: relative;
+    width: auto;
+    height: auto;
+    padding: 16px 10px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+    background: #fffae9;
+    border-top: 3px solid #edaa3b;
+  }
+  .captions small {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .controls {
+    justify-content: space-around;
+    gap: 6px;
+  }
+  .controls button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .controls .primary {
+    padding: 4px 13px;
+  }
+  .final {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cert {
+    width: min(72vw, 35vh);
+  }
+  .final p {
+    font-size: 17px;
+  }
+  .final .row {
+    font-size: 14px;
+  }
+}
