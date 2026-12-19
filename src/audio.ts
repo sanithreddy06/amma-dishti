@@ -43,7 +43,7 @@ export function chime(destination: AudioNode) {
   }
 }
 
-// One cancellable voice at a time. The local MP3 backs up late or failing OS speech.
+// One cancellable voice at a time. Use device speech only when the selected recording cannot play.
 export function narration(
   key: string,
   clip: AudioBuffer | undefined,
@@ -66,7 +66,8 @@ export function narration(
     output.gain.value = muted ? 0 : 1
     output.connect(context!.destination)
   }
-  const voice = !muted && !custom && synth && teluguVoice(synth.getVoices())
+  const voice =
+    !muted && !custom && (!clip || context?.state !== 'running') && synth && teluguVoice(synth.getVoices())
   function fallback() {
     if (!active || failed) return
     failed = true
