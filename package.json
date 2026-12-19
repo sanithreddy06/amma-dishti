@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.check.json",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node prerender.mjs",
     "lint": "eslint src tests",
     "test": "node --test tests/*.test.mjs",
     "e2e": "playwright test",
