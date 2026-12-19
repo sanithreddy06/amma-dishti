@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { createRoot } from 'react-dom/client'
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { Volume2, VolumeX, Mic, ChevronRight, SlidersHorizontal, LoaderCircle, Heart } from 'lucide-react'
@@ -208,6 +209,11 @@ function App() {
                 reload to clear both. Only share with permission. Downloads stay on your device.
               </p>
               <p>
+                {import.meta.env.VERCEL_ANALYTICS &&
+                  t(
+                    'సైట్ సందర్శనలను లెక్కించడానికి Vercel Web Analytics వాడతాం. ',
+                    'We use Vercel Web Analytics to count page views. ',
+                  )}
                 {t(
                   'ఫోన్‌లోని వాయిస్ సేవకు అమ్మ మాటల వచనం మాత్రమే అందుతుంది.',
                   'Device speech services receive only the scripted Telugu text.',
@@ -240,4 +246,9 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+  <>
+    <App />
+    {import.meta.env.VERCEL_ANALYTICS && <Analytics mode="production" />}
+  </>,
+)

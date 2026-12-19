@@ -1,3 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-export default defineConfig({ plugins: [react()] })
+export default defineConfig({
+  plugins: [react()],
+  define: { 'import.meta.env.VERCEL_ANALYTICS': process.env.VERCEL_ENV === 'production' },
+})

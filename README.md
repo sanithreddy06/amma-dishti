@@ -1,6 +1,6 @@
 # AmmaDishti · అమ్మ దిష్టి
 
-A Telugu-first photo ritual for entertainment. A React and TypeScript client renders the animated scene, voice tracks and keepsakes locally. There is no application server, database, analytics or account requirement.
+A Telugu-first photo ritual for entertainment. A React and TypeScript client renders the animated scene, voice tracks and keepsakes locally. There is no application server, database or account requirement.
 
 ## Development
 
@@ -11,6 +11,8 @@ Use Node 24 LTS and npm. Install with `npm ci` and start with `npm run dev`. Ope
 - `npm run preview` serves a local production build for inspection.
 
 ## Media and privacy
+
+Vercel production builds load Vercel Web Analytics for page views. Enable Web Analytics in the Vercel project before deploying. No custom events or user media are sent to analytics. Local, preview and Raspberry Pi builds omit the analytics script.
 
 - Photos are limited to 20 MB, 50 megapixels and 16,000 pixels on either axis. They are sampled to at most 2560 pixels before editing. Replacing or removing a photo releases the reference to the previous photo.
 - Custom voice clips require consent. Clips are normalized, trimmed, and keyed by dialogue ID so changing the personality won't play a mismatched recording. Media is retained in tab memory only. Closing or reloading clears it. A downloaded or shared file can contain the visitor's photo and selected voice recordings.
